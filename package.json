@@ -1,0 +1,15 @@
+{
+  "name": "kaltoe-operation",
+  "private": true,
+  "version": "1.0.0",
+  "description": "칼퇴 대작전 - 국제처 파쇄기 게임",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=iife --outfile=dist/game.js"
+  },
+  "devDependencies": {
+    "@fontsource/jua": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
+}

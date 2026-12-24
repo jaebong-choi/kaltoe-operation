@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex">
+<title>칼퇴 대작전</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='none' stroke='%23d9302a' stroke-width='3'/><path d='M9 17l5 5 9-11' fill='none' stroke='%23d9302a' stroke-width='4'/></svg>">
+</head>
+<body>
+<canvas id="view" aria-label="칼퇴 대작전 게임 화면"></canvas>
+
+<div id="hud" hidden>
+  <div class="status">
+    <div class="size"><span>크기</span><b id="level">1</b><div class="grow"><i id="grow"></i></div></div>
+    <div id="hp" class="hp" role="img"></div>
+    <div class="score"><b id="score">0</b>점</div>
+  </div>
+  <div class="clock"><b id="clock">09:00</b><span id="todo">업무 처리 0%</span></div>
+  <table class="approval" aria-label="결재란"><tbody>
+    <tr><th>담당</th><th>부처장</th><th>처장</th></tr>
+    <tr><td id="cell0"></td><td id="cell1"></td><td id="cell2"></td></tr>
+  </tbody></table>
+  <div id="combo"></div>
+  <div id="power"></div>
+  <div id="bossbar" hidden><span id="bossname"></span><div id="bosshp"></div></div>
+  <div id="arrow" hidden><svg viewBox="0 0 40 40"><path d="M20 3l14 30-14-7-14 7z"/></svg><span></span></div>
+  <button id="dash" type="button" aria-label="돌진"><i id="dashfill"></i><span>돌진</span></button>
+</div>
+<div id="pops" aria-hidden="true"></div>
+<div id="bubble" hidden></div>
+<div id="toast" role="status"></div>
+<div id="stick" hidden><i></i></div>
+<div id="flash"></div>
+<div class="tools">
+  <button id="pause" type="button" hidden>일시정지</button>
+  <button id="mute" type="button">소리 끄기</button>
+</div>
+
+<main id="menu">
+  <h1>칼퇴 대작전</h1>
+  <form id="form" class="paper">
+    <div class="head"><h2>조기 퇴근 신청서</h2></div>
+    <p class="lead">배고픈 파쇄기를 타고 업무를 전부 먹어 치우세요.<br>18시 전에 결재 도장 두 개를 받으면 퇴근입니다.</p>
+    <fieldset><legend>신청인</legend><div class="pick" id="heroes"></div></fieldset>
+    <fieldset><legend>오늘은</legend><div class="pick three" id="levels"></div></fieldset>
+    <button class="go" type="submit">신청서 들고 출발</button>
+    <p class="keys"><kbd>방향키</kbd> 또는 <kbd>WASD</kbd> 이동, <kbd>스페이스</kbd> 돌진<br>휴대폰은 화면을 끌어서 이동, 오른쪽 아래 버튼으로 돌진</p>
+  </form>
+</main>
+
+<div id="paused" class="cover" hidden><div class="paper small"><h2>잠시 자리 비움</h2><button class="go" id="resume" type="button">계속하기</button><button class="plain" id="quit" type="button">처음으로</button></div></div>
+
+<div id="end" class="cover" hidden>
+  <section class="paper result" aria-live="polite">
+    <div class="head"><h2>조기 퇴근 신청서</h2>
+      <table class="approval"><tbody><tr><th>담당</th><th>부처장</th><th>처장</th></tr><tr><td id="e0"></td><td id="e1"></td><td id="e2"></td></tr></tbody></table></div>
+    <p class="verdict" id="verdict"></p><p id="reason"></p>
+    <dl id="stats"></dl>
+    <button class="go" id="again" type="button">다시 신청하기</button><button class="plain" id="home" type="button">처음으로</button>
+  </section>
+</div>
+<script src="dist/game.js"></script>
+</body>
+</html>
