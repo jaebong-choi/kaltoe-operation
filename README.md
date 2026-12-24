@@ -5,7 +5,9 @@
 
 ## 바로 하기
 
-이 저장소를 내려받아(`Code` → `Download ZIP`) 압축을 풀고 `index.html`을 두 번 누르면 됩니다. 설치도 인터넷 연결도 필요 없습니다.
+**https://jaebong-choi.github.io/kaltoe-operation/** 를 열면 PC와 휴대폰에서 바로 할 수 있습니다.
+
+인터넷 없이 하려면 이 저장소를 내려받아(`Code` → `Download ZIP`) 압축을 풀고 `index.html`을 두 번 누르면 됩니다. 설치는 필요 없습니다.
 
 ## 조작
 
